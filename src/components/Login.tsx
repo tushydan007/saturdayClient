@@ -78,7 +78,7 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+    <div className="flex items-center justify-center min-h-screen bg-gray-100 px-4">
       <Card className="w-full max-w-md shadow-xl">
         <CardHeader>
           <CardTitle className="text-2xl text-center">Login</CardTitle>
@@ -142,7 +142,9 @@ const Login = () => {
             <CardFooter className="flex flex-col space-y-3 mt-8">
               <Button
                 type="submit"
-                className="w-full cursor-pointer"
+                className={`w-full cursor-pointer ${
+                  isSubmitting && "bg-gray-300 cursor-not-allowed"
+                }`}
                 disabled={!isValid || isSubmitting}
               >
                 {isSubmitting ? "Submitting..." : "Login"}

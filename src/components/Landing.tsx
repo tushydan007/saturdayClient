@@ -10,7 +10,7 @@ const Landing = () => {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-gray-100">
+    <div className="flex flex-col items-center justify-center h-screen bg-gray-100 px-4 md:px-6">
       <h1 className="text-4xl mb-8">Welcome to Data Types App</h1>
       <nav className="flex space-x-4">
         <Link to="/satellite" className="bg-blue-500 text-white p-4 rounded">

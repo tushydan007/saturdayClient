@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { getToken } from "@/utils/jwt";
 import { Navigate } from "react-router-dom";
+import MapPage from "./MapPage";
 
 interface DataItem {
   id: number;
@@ -9,7 +10,7 @@ interface DataItem {
   data: string;
 }
 
-const SatelliteDataPage: React.FC = () => {
+const SatelliteDataPage = () => {
   const [data, setData] = useState<DataItem[]>([]);
 
   useEffect(() => {
@@ -37,8 +38,8 @@ const SatelliteDataPage: React.FC = () => {
   }
 
   return (
-    <div className="p-6 mt-16">
-      <h2 className="text-3xl mb-4">Satellite Data</h2>
+    <div className="sm:p-2 md:p-0 mt-16">
+      <MapPage />
       <ul className="list-disc">
         {data.map((item) => (
           <li key={item.id} className="mb-2">
