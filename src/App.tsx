@@ -6,46 +6,50 @@ import DroneDataPage from "./components/DroneDataPage";
 import GeoDataPage from "./components/GeoDataPage";
 import SatelliteDataPage from "./components/SatelliteDataPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Navbar from "./components/NavBar";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route
-        path="/"
-        element={
-          <ProtectedRoute>
-            <Landing />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/satellite"
-        element={
-          <ProtectedRoute>
-            <SatelliteDataPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/drone"
-        element={
-          <ProtectedRoute>
-            <DroneDataPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/geo"
-        element={
-          <ProtectedRoute>
-            <GeoDataPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route path="*" element={<Navigate to="/login" />} />
-    </Routes>
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <Landing />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/satellite"
+          element={
+            <ProtectedRoute>
+              <SatelliteDataPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/drone"
+          element={
+            <ProtectedRoute>
+              <DroneDataPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/geo"
+          element={
+            <ProtectedRoute>
+              <GeoDataPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/login" />} />
+      </Routes>
+    </>
   );
 }
 

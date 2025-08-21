@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { getToken } from "@/utils/jwt";
+import { Navigate } from "react-router-dom";
 
 interface DataItem {
   id: number;
@@ -28,8 +30,14 @@ const SatelliteDataPage: React.FC = () => {
     fetchData();
   }, []);
 
+  const token = getToken();
+  if (!token || token === "undefined") {
+    // If user is not logged in, redirect to login
+    return <Navigate to="/login" replace />;
+  }
+
   return (
-    <div className="p-6">
+    <div className="p-6 mt-16">
       <h2 className="text-3xl mb-4">Satellite Data</h2>
       <ul className="list-disc">
         {data.map((item) => (

@@ -3,6 +3,7 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import toast from "react-hot-toast";
 
 // shadcn/ui components
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ import {
   CardContent,
   CardFooter,
 } from "@/components/ui/card";
+import { isValid } from "zod/v3";
 
 // ✅ Zod schema for validation
 const registerSchema = z
@@ -66,6 +68,10 @@ const Register = () => {
       confirmPassword: "",
     },
   });
+  const {
+    handleSubmit,
+    formState: { isSubmitting },
+  } = form;
 
   const onSubmit = async (values: RegisterFormValues) => {
     try {
@@ -74,28 +80,25 @@ const Register = () => {
         {
           first_name: values.firstName,
           last_name: values.lastName,
+          username: values.username,
           email: values.email,
           password: values.password,
         }
       );
 
-      navigate("/");
-      console.log(response);
+      toast.success("Registration successful! Redirecting...");
+      navigate("/login");
+      console.log(response.data);
     } catch (error: any) {
       console.error("Registration failed", error);
 
-      if (error.response?.data?.email) {
-        form.setError("email", {
-          type: "manual",
-          message:
-            error.response.data.email[0] ||
-            "This email may already be registered.",
-        });
+      // Use react-hot-toast instead of setting form error
+      if (error.response?.data) {
+        toast.error(
+          error.response.data || "This email may already be registered."
+        );
       } else {
-        form.setError("email", {
-          type: "manual",
-          message: "Registration failed. Please try again.",
-        });
+        toast.error("Registration failed. Please try again.");
       }
     }
   };
@@ -107,7 +110,7 @@ const Register = () => {
           <CardTitle className="text-2xl text-center">Register</CardTitle>
         </CardHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <form onSubmit={handleSubmit(onSubmit)}>
             <CardContent className="space-y-4">
               {/* First Name Field */}
               <FormField
@@ -146,6 +149,7 @@ const Register = () => {
                   </FormItem>
                 )}
               />
+
               {/* Username Field */}
               <FormField
                 control={form.control}
@@ -223,8 +227,12 @@ const Register = () => {
               />
             </CardContent>
             <CardFooter className="flex flex-col space-y-3 mt-8">
-              <Button type="submit" className="w-full cursor-pointer">
-                Register
+              <Button
+                type="submit"
+                className="w-full cursor-pointer"
+                disabled={!isValid || isSubmitting}
+              >
+                {isSubmitting ? "Submitting..." : "Register"}
               </Button>
               <p className="text-sm text-center text-gray-600">
                 Already have an account?{" "}
